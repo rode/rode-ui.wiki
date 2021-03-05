@@ -9,6 +9,7 @@ Keeping track of assumptions being made, discussions being had.
 * Only vulnerability scans will produce discovery occurrences.
 * If there are multiple scans on an occurrence, the scans must be run one after the other.
   * Scan start and end times are being determined by picking a scan start and finding the closest scan end.
+* Each vulnerability reported will only have one `packageIssue`.
 
 
 ## Problems to solve
