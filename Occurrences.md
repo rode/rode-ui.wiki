@@ -11,6 +11,7 @@ Keeping track of assumptions being made, discussions being had.
   * Scan start and end times are being determined by picking a scan start and finding the closest scan end.
 * Each vulnerability reported will only have one `packageIssue`.
 * Severity shown in the UI is based off of `effectiveSeverity`; currently nothing is being done with `severity` because none of the test occurrences I have use the `severity` property.
+* `effectiveSeverity` must be one of the following: `LOW`, `MEDIUM`, `HIGH`, `CRITICAL`, or `SEVERITY_UNSPECIFIED`.
 
 
 ## Problems to solve
