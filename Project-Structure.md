@@ -8,34 +8,63 @@ The project structure is heavily influenced by how the UI presents the ideas of 
 ***
 
 ### Testing Directories
-`/__mocks__`  
+* `/__mocks__`  
 This directory houses manual mock implementations for tests. The directory name and location is dictated by [Jest](https://jestjs.io/docs/manual-mocks).
 
-`/test`  
+* `/test`  
 This directory houses all of the unit tests for this project. The internal structure of the directory reflects the structure of the project itself. `test/testing-utils` houses additional tooling, such as components used to test hooks, mock object creation functions, and a render wrapper.
 
-`/cypress`  
+* `/cypress`  
 Holds everything related to integration tests. Integration tests are implemented using [Cypress](https://www.cypress.io/) and [Cucumber](https://github.com/TheBrainFamily/cypress-cucumber-preprocessor). The internal structure of this directory is heavily dictated by Cypress, so feel free to explore their documentation for more info.
-
-`/cypress/fixtures` Mock data to return from API calls. The data in this directory at the time of writing this documentation was the data returned to the client from the NextJS backend, not the raw data that you would have received by calling directly to Rode.
-
-`/cypress/integration` Houses the step definition and feature files that make up the core of the integration tests. Shared step definitions live inside `cypress/integration/common`, and any feature-specific steps live inside of their respective directory.
-
-`/cypress/mock-responses` Similar to `cypress/fixtures`, mock responses are used as 
-`/cypress/page-objects` Tells the step definitions how to target a specific element on the page. Structured to reflect the feature files.
-
-`/cypress/support/commands.js` A file to create custom Cypress commands. Great for any logic that you find yourself duplicating across step definitions.
+  * `/cypress/fixtures` Mock data to return from API calls. The data in this directory at the time of writing this documentation was the data returned to the client from the NextJS backend, not the raw data that you would have received by calling directly to Rode.
+  * `/cypress/integration` Houses the step definition and feature files that make up the core of the integration tests. Shared step definitions live inside `cypress/integration/common`, and any feature-specific steps live inside of their respective directory.
+  * `/cypress/mock-responses` Similar to `cypress/fixtures`, mock responses are used as 
+  * `/cypress/page-objects` Tells the step definitions how to target a specific element on the page. Structured to reflect the feature files.
+  * `/cypress/support/commands.js` A file to create custom Cypress commands. Great for any logic that you find yourself duplicating across step definitions.
 
 
 ***
 
 ### UI elements and styles
 
-`/pages` is a Next JS special directory. Any JS file created under this directory will automatically create a route within the application. for example, creating the file `pages/hello.js` will allow you to navigate to `localhost:3000/hello`. There are some special files, such as `_app.js` and `_error.js` that allow us to customize out-of-the-box NextJS features to fit our liking.
+* `/pages` is a Next JS special directory. Any JS file created under this directory will automatically create a route within the application. for example, creating the file `pages/hello.js` will allow you to navigate to `localhost:3000/hello`. 
+  * There are some special files, such as `_app.js` and `_error.js` that allow us to customize out-of-the-box NextJS features to fit our liking. Read the [Advanced Features guide](https://nextjs.org/docs/advanced-features/custom-app) to learn more about those files.
+  * `/pages/api` is another Next JS special directory, that acts in a similar way to its parent `/pages` but will create endpoints that can be reached from the client. I tried to structure these in a RESTful way that closely resembles the Rode API.
 
-`/pages/api` is another Next JS special directory, that acts in a similar way to its parent `/pages` directory but will create endpoints that can be reached from the client. I tried to structure these in a RESTful way that closely resembles the Rode API.
+* `/components` houses all of the React components that are used in the application, with the exception of the larger page components. 
+  * Anything living at the root of the `/components` directory is a "dumb" component that can be used anywhere as long as you pass the correct props. 
+  * `/components/icons` houses all the [Icons](https://heroicons.com/) we are using in the app.
+  * All the other subdirectories of `/components` should reflect where the actual component is used. There is a `/components/shared` directory that houses some things that are shared between different entities, such as the `SearchBar`.
 
-`/components` houses all of the React components that are used in the application (with the exception of the larger page components). Anything living at the root of the `/components` directory is a "dumb" component that can be used anywhere as long as you pass the correct props. 
+* `/prism` holds the code that performs syntax highlighting.
+* `/styles` holds all the styling for the application.
+  * `/styles/constants.scss` holds all the named colors in the application. Any variable starting with `$LT_` is a light-theme based color, and should have a `$DT_` counterpart. There are varying levels of background and text colors that should enable you to pick colors that go well together without having to put too much thought into it.
+  * `/styles/dropdown.scss` holds styles specific to the `<Dropdown/>` component. You can read more about styling the dropdown [here](https://react-select.com/styles).
+  * `/styles/globals.scss` holds styles that are applied to everything within the app. Beware that anything you put in here, especially styles targeting specific classes, can clash with the names in individual modules, so only add to this when you truly want to a style to be globally applied.
+  * `/styles/mixins.scss` provides some helper functions to enable easier mobile styling as well as some basic transitions that you can apply to elements that need some pizazz. 
+  * `/styles/prism.scss` holds the styling to enable code syntax highlighting. See the Prism section below for more details.
+  * `/styles/modules` holds the targeted styles for the application. The styles are structured in a similar way to the components themselves, but if you are ever lost about where to find a style, you can see the import in the React component. You are free to import multiple CSS modules into one React component, just be conscious of conflicting class names.
 
-`/components/icons` house all the [HeroIcons](https://heroicons.com/) we are using in the app. If you need to add a new icon, copy an existing icon file, copy the JSX from HeroIcons, and paste into the file. Remember to add a `title` tag for accessibility and testing purposes.
-All the other subdirectories of `/components` should reflect where the actual component is used. There is a `/components/shared` directory that houses some things that are shared between different entities, such as the `SearchBar`.
+#### Adding New Icons
+If you want to add a new icon to the project, follow these steps.
+1. Copy & paste an existing icon file into the icon directory.
+1. Copy the JSX from [HeroIcons](https://heroicons.com/), and paste into the file. If you are getting an icon from another source, you may need to massage the SVG data a bit to fit the React syntax.
+1. Add a `title` tag for accessibility and testing purposes. 
+1. Find the file `utils/icon-utils.js` and import your icon. 
+1. Create a name constant and add the icon to the `ICON_COMPONENTS` map and `ICON_NAMES` object. 
+You will now be able to use your new Icon by using the `<Icon/>` component or by using the `<Button buttonType="icon"/>`. This [commit](https://github.com/rode/rode-ui/pull/106/commits/7068e8a1d239824bd036bcfe523040828b3c4db4?file-filters%5B%5D=.js) shows an example of adding a new icon, as well as consuming the icon as a standalone element and as a button.
+
+#### Prism
+To perform syntax highlighting in the app, we use [Prism](https://prismjs.com/index.html). The file `/prism/prism.js` is copy of the [download provided by Prism](https://prismjs.com/download.html#themes=prism-okaidia&languages=markup+css+clike+javascript+json+rego) with JSON and Rego selected. If the app needs additional language support or functionality, we will need to download a new copy and replace the contents of the file. The styles used by Prism live in `/styles/prism.scss`. The classes can be moved around to fit whatever styling is desired. If you update Prism to include additional functionality, you may need to copy their provided stylesheet in order to get any new class names that will apply.
+
+***
+### State Management
+* `/reducers`
+* `/providers`
+
+***
+### Everything Else
+* `/docs`
+* `/hooks`
+* `/schemas`
+* `/utils`
