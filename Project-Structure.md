@@ -1,6 +1,6 @@
 This document reflects the structure of the project in June 2021. This information may not be accurate if you are viewing this at a later date.
 
-Rode UI was built using [Next JS](https://nextjs.org/docs/getting-started) so some of the project structure is dictated by the framework. Those directories that are special for Next JS will be noted.
+Rode UI was built using [Next.js](https://nextjs.org/docs/getting-started) so some of the project structure is dictated by the framework. Those directories that are special for Next.js will be noted.
 
 The project structure is heavily influenced by how the UI presents the ideas of "Resources" and "Policies" and how you might interact with those entities. You will see references to "occurrences", which are metadata about a resource. Think of a Docker image being built by a CI pipeline; this produces a Build Occurrence that you could see details of by viewing that resource.  You will see references to the "playground", where you select a resource and a policy to see how the resource fares against the policy code. 
 
@@ -17,7 +17,7 @@ This directory houses all of the unit tests for this project. The internal struc
 
 * `/cypress`  
 Holds everything related to integration tests. Integration tests are implemented using [Cypress](https://www.cypress.io/) and [Cucumber](https://github.com/TheBrainFamily/cypress-cucumber-preprocessor). The internal structure of this directory is heavily dictated by Cypress, so feel free to explore their documentation for more info.
-  * `/cypress/fixtures` Mock data to return from API calls. The data in this directory at the time of writing this documentation was the data returned to the client from the NextJS backend, not the raw data that you would have received by calling directly to Rode.
+  * `/cypress/fixtures` Mock data to return from API calls. The data in this directory at the time of writing this documentation was the data returned to the client from the Next.js backend, not the raw data that you would have received by calling directly to Rode.
   * `/cypress/integration` houses the step definition and feature files that make up the core of the integration tests. Shared step definitions live inside `cypress/integration/common`, and any feature-specific steps live inside of their respective directory.
   * `/cypress/mock-responses` similar to `cypress/fixtures`, mock responses are used to isolate the tests and enable them to run without standing up the Rode backend.
   * `/cypress/page-objects` Tells the step definitions how to target a specific element on the page. Structured to reflect the feature files.
@@ -28,9 +28,9 @@ Holds everything related to integration tests. Integration tests are implemented
 
 ### UI elements and styles
 
-* `/pages` is a Next JS special directory. Any JS file created under this directory will automatically create a route within the application. For example: creating the file `pages/hello.js` will allow you to navigate to `localhost:3000/hello`. 
-  * There are some special files, such as `_app.js` and `_error.js` that allow us to customize out-of-the-box NextJS features to fit our liking. Read the [Advanced Features guide](https://nextjs.org/docs/advanced-features/custom-app) to learn more about those files.
-  * `/pages/api` is another Next JS special directory, that acts in a similar way to its parent, `/pages`, but will create endpoints that can be reached from the client. These are structured in a RESTful way that closely resembles the Rode API.
+* `/pages` is a Nex.js special directory. Any JS file created under this directory will automatically create a route within the application. For example: creating the file `pages/hello.js` will allow you to navigate to `localhost:3000/hello`. 
+  * There are some special files, such as `_app.js` and `_error.js` that allow us to customize out-of-the-box Next.js features to fit our liking. Read the [Advanced Features guide](https://nextjs.org/docs/advanced-features/custom-app) to learn more about those files.
+  * `/pages/api` is another Next.js special directory, that acts in a similar way to its parent, `/pages`, but will create endpoints that can be reached from the client. These are structured in a RESTful way that closely resembles the Rode API.
   * `/pages/api/utils` holds API specific utility functions, like model mapping functions and fetch helpers.
 
 * `/components` houses all of the React components that are used in the application, with the exception of the larger page components. 
@@ -58,7 +58,7 @@ If you want to add a new icon to the project, follow these steps.
 You will now be able to use your new Icon by using the `<Icon/>` component or by using the `<Button buttonType="icon"/>`. This [commit](https://github.com/rode/rode-ui/pull/106/commits/7068e8a1d239824bd036bcfe523040828b3c4db4?file-filters%5B%5D=.js) shows an example of adding a new icon, as well as consuming the icon as a standalone element and as a button.
 
 #### Prism
-To perform syntax highlighting in the app, we use [Prism](https://prismjs.com/index.html). The file `/prism/prism.js` is a copy of the [code provided by Prism](https://prismjs.com/download.html#themes=prism-okaidia&languages=markup+css+clike+javascript+json+rego) with JSON and Rego selected. If the app needs additional language support or functionality, you will need to download a new copy and replace the contents of the file. The styles used by Prism live in `/styles/prism.scss`. The classes can be moved around to fit whatever styling is desired. If you update Prism to include additional functionality, you may need to copy their provided stylesheet in order to get any new class names that may apply.
+To perform syntax highlighting in the app, we use [Prism](https://prismjs.com/index.html). The file `/prism/prism.js` is a copy of the [code provided by Prism](https://prismjs.com/download.html#themes=prism-okaidia&languages=markup+css+clike+javascript+json+rego) with JSON and Rego selected. If the app needs additional language support or functionality, you will need to download a new copy and replace the contents of the file. The styles used by Prism live in `/styles/prism.scss`. The classes can be moved around to fit whatever styling is desired. If you update Prism to include additional functionality, you may need to copy the provided stylesheet in order to get any new class names that may apply.
 
 ***
 ### State Management
