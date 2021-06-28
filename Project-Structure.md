@@ -19,7 +19,6 @@ This directory houses all of the unit tests for this project. The internal struc
 Holds everything related to integration tests. Integration tests are implemented using [Cypress](https://www.cypress.io/) and [Cucumber](https://github.com/TheBrainFamily/cypress-cucumber-preprocessor). The internal structure of this directory is heavily dictated by Cypress, so feel free to explore their documentation for more info.
   * `/cypress/fixtures` Mock data to return from API calls. The data in this directory at the time of writing this documentation was the data returned to the client from the Next.js backend, not the raw data that you would have received by calling directly to Rode.
   * `/cypress/integration` houses the step definition and feature files that make up the core of the integration tests. Shared step definitions live inside `cypress/integration/common`, and any feature-specific steps live inside of their respective directory.
-  * `/cypress/mock-responses` similar to `cypress/fixtures`, mock responses are used to isolate the tests and enable them to run without standing up the Rode backend.
   * `/cypress/page-objects` Tells the step definitions how to target a specific element on the page. Structured to reflect the feature files.
   * `/cypress/support/commands.js` A file to create custom Cypress commands. Great for any logic that you find yourself duplicating across step definitions.
 
@@ -62,8 +61,8 @@ To perform syntax highlighting in the app, we use [Prism](https://prismjs.com/in
 
 ***
 ### State Management
-State management in this application is inspired heavily by [Redux](https://redux.js.org/). State is available in any component by calling the appropriate hook (`useResources` or `usePolicies`). You can manipulate state by dispatching actions.
-* `/reducers` hold the logic for how state should change in response to the specified action.
+State management in this application is inspired heavily by [Redux](https://redux.js.org/). State is available in any component by calling `useAppState()` within the component. This returns two items, `state` and `dispatch`. You can manipulate state by dispatching actions.
+* `/reducers` hold the logic for how state should change in response to the specified action. Also holds the action names so you can know what actions are available to you to update state.
 * `/providers` hold the logic for creating the hook and provider that allows you to use state from anywhere. You can learn more about context and providers in the [React documentation](https://reactjs.org/docs/context.html).
 
 ***
