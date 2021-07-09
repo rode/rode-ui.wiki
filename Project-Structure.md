@@ -39,25 +39,12 @@ Holds everything related to integration tests. Integration tests are implemented
 
 * `/prism` holds the code that performs syntax highlighting.
 * `/styles` holds all the styling for the application.
-  * `/styles/constants.scss` holds all the named colors in the application. Any variable starting with `$LT_` is a light-theme based color, and should have a `$DT_` (dark theme) counterpart. There are varying levels of background and text colors that should enable you to pick colors that go well together without having to put too much thought into it, but feel free to expand into the other colors if you feel the need.
+  * `/styles/constants.scss` holds all the named colors in the application. 
   * `/styles/dropdown.scss` holds styles specific to the `<Dropdown/>` component. You can read more about styling the dropdown [here](https://react-select.com/styles).
   * `/styles/globals.scss` holds styles that are applied to everything within the app. Beware that anything you put in here, especially styles targeting specific classes, can clash with the names in individual modules, so only add to this when you truly want a style to be globally applied.
   * `/styles/mixins.scss` provides some helper functions to enable mobile styling as well as some basic transitions that you can apply to elements that need some pizazz. 
-  * `/styles/prism.scss` holds the styling to enable code syntax highlighting. See the Prism section below for more details.
+  * `/styles/prism.scss` holds the styling to enable code syntax highlighting. See the [Prism notes](https://github.com/rode/rode-ui/wiki/Jasmine's-Style-Notes-&-Advice#highlight-syntax-with-prism) for more details.
   * `/styles/modules` holds the targeted styles for the application. The styles are structured in a similar way to the components themselves, but if you are ever lost about where to find a style, you can follow the import in the React component. You are free to import multiple CSS modules into one React component, just be conscious of conflicting class names between the imported modules.
-
-#### Adding New Icons
-If you want to add a new icon to the project, follow these steps.
-1. Copy & paste an existing icon file into the icon directory.
-1. Copy the JSX from [HeroIcons](https://heroicons.com/), and paste into the file. If you are getting an icon from another source, you may need to massage the SVG data to fit the React syntax.
-1. Add a `title` tag for accessibility and testing purposes. 
-1. Find the file `utils/icon-utils.js` and import your icon. 
-1. Create a name constant and add the icon to the `ICON_COMPONENTS` map and `ICON_NAMES` object. 
-1. Add a test to `/tests/components/Icon.spec.js`.
-You will now be able to use your new Icon by using the `<Icon/>` component or by using the `<Button buttonType="icon"/>`. This [commit](https://github.com/rode/rode-ui/pull/106/commits/7068e8a1d239824bd036bcfe523040828b3c4db4?file-filters%5B%5D=.js) shows an example of adding a new icon, as well as consuming the icon as a standalone element and as a button.
-
-#### Prism
-To perform syntax highlighting in the app, we use [Prism](https://prismjs.com/index.html). The file `/prism/prism.js` is a copy of the [code provided by Prism](https://prismjs.com/download.html#themes=prism-okaidia&languages=markup+css+clike+javascript+json+rego) with JSON and Rego selected. If the app needs additional language support or functionality, you will need to download a new copy and replace the contents of the file. The styles used by Prism live in `/styles/prism.scss`. The classes can be moved around to fit whatever styling is desired. If you update Prism to include additional functionality, you may need to copy the provided stylesheet in order to get any new class names that may apply.
 
 ***
 ### State Management
