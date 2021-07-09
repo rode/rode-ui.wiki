@@ -11,9 +11,3 @@ These are all currently using the `useFetch` hook to get their data. If you want
 3. In the component that is receiving the paginated data, add a check for [`isLastPage`](https://github.com/rode/rode-ui/blob/d7fbb6d7e4e2fe708b356757eb18ab7718fb0215/components/resources/EvaluationHistory.js#L55-L61) to determine whether or not to show the "View More"-type button.
 
 The endpoint `/api/policy-groups/[name]/assignments` is called in the [`usePolicyGroupAssignments` hook](https://github.com/rode/rode-ui/blob/d7fbb6d7e4e2fe708b356757eb18ab7718fb0215/hooks/usePolicyGroupAssignments.js#L30-L35) and is also paginated by Rode but not in the UI. Because this endpoint is also used when managing assignments, this call will not easily be updated to use pagination without rethinking how assigning a policy will work in the UI. I hope that people are not assigning 1000+ policies to a policy group, but who am I to say?
-
-***
-
-### Cypress Tests
-* All requests being mocked are returning the data that would be returned from the UI's API, **not** the Rode API, meaning they have already been mapped to the client model (if applicable). All the mock responses live in the `cypress/fixture` files.
-* If you run the Cypress tests against a real instance of Rode, most of the tests will fail because a lot of the assumptions are based on the mock data, ensuring that the correct pieces of data are showing on the screen.
