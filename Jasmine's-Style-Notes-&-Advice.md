@@ -21,3 +21,15 @@ When you style for theme, you have to be aware of which `**.module.scss` file yo
   * Example of needing to specify the theme: the [`DetailsHeader`](https://github.com/rode/rode-ui/blob/main/components/shared/DetailsHeader.js) is a child of the [`Resource`](https://github.com/rode/rode-ui/blob/main/pages/resources/%5BresourceUri%5D.js) and [`Policy`](https://github.com/rode/rode-ui/blob/main/pages/policies/%5Bid%5D.js) pages, but since it has it's own stylesheet it needs to pull the theme from context and pass it as a class name.
 
 You can use the [`styles/constants.scss`](https://github.com/rode/rode-ui/blob/main/styles/constants.scss) file to help with theming. Any variable starting with `$LT_` is a light-theme based color, and should have a `$DT_` (dark theme) counterpart. There are varying levels of background and text colors that should enable you to pick colors that go well together without having to put too much thought into it, but feel free to expand into the other colors if you feel the need.
+
+***
+## How To
+#### Add New Icons
+If you want to add a new icon to the project, follow these steps.
+1. Copy & paste an existing icon file into the icon directory.
+1. Copy the JSX from [HeroIcons](https://heroicons.com/), and paste into the file. If you are getting an icon from another source, you may need to massage the SVG data to fit the React syntax.
+1. Add a `title` tag for accessibility and testing purposes. 
+1. Find the file `utils/icon-utils.js` and import your icon. 
+1. Create a name constant and add the icon to the `ICON_COMPONENTS` map and `ICON_NAMES` object. 
+1. Add a test to `/tests/components/Icon.spec.js`.
+You will now be able to use your new Icon by using the `<Icon/>` component or by using the `<Button buttonType="icon"/>`. This [commit](https://github.com/rode/rode-ui/pull/106/commits/7068e8a1d239824bd036bcfe523040828b3c4db4?file-filters%5B%5D=.js) shows an example of adding a new icon, as well as consuming the icon as a standalone element and as a button.
