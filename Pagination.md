@@ -1,5 +1,3 @@
-Notes and thoughts that might alleviate some headaches in the future.
-
 ### Non-paginated but technically paginated calls
 There are a few calls being made to Rode that are not paginated in the UI but are paginated in Rode. The API endpoints in the UI are all specifying `pageSize=1000` to pull back the relevant data. Those endpoints are....
   * `/api/occurrences` called in the [resource details screen](https://github.com/rode/rode-ui/blob/d7fbb6d7e4e2fe708b356757eb18ab7718fb0215/pages/resources/%5BresourceUri%5D.js#L64-L66)
